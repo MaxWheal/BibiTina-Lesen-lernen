@@ -33,15 +33,15 @@ interface DragState {
 
 /** The built-in Wimmelbilder, offered as a starting point for new levels. */
 const LOCAL_IMAGES = [
-  'wimmelbilder/reitturnier.jpeg',
-  'wimmelbilder/pferdeherde.jpeg',
-  'wimmelbilder/wimmel-3.jpeg',
-  'wimmelbilder/wimmel-4.jpeg',
-  'wimmelbilder/wimmel-5.jpeg',
-  'wimmelbilder/wimmel-6.jpeg',
-  'wimmelbilder/wimmel-7.jpeg',
-  'wimmelbilder/wimmel-8.jpeg',
-  'wimmelbilder/wimmel-9.jpeg',
+  'wimmelbilder/wettreiten.jpeg',
+  'wimmelbilder/steinbruch.jpeg',
+  'wimmelbilder/schlossFalkenstein.jpeg',
+  'wimmelbilder/scheune.jpeg',
+  'wimmelbilder/reitplatz.jpeg',
+  'wimmelbilder/pusta.jpeg',
+  'wimmelbilder/mühle.jpeg',
+  'wimmelbilder/martinshof.jpeg',
+  'wimmelbilder/ausritt.jpeg',
 ];
 
 @Component({

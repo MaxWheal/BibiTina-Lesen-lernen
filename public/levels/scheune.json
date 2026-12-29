@@ -1,0 +1,22 @@
+{
+  "id": "scheune",
+  "title": "In der Scheune",
+  "image": {
+    "src": "wimmelbilder/scheune.jpeg",
+    "credit": ""
+  },
+  "words": [
+    { "word": "Pferd", "box": { "x": 0.35, "y": 0.55, "w": 0.16, "h": 0.27 } },
+    { "word": "Pony", "box": { "x": 0.72, "y": 0.57, "w": 0.14, "h": 0.11 } },
+    { "word": "Esel", "box": { "x": 0.88, "y": 0.61, "w": 0.11, "h": 0.11 } },
+    { "word": "Hahn", "box": { "x": 0.75, "y": 0.50, "w": 0.05, "h": 0.08 } },
+    { "word": "Katze", "box": { "x": 0.25, "y": 0.58, "w": 0.07, "h": 0.06 } },
+    { "word": "Hund", "box": { "x": 0.04, "y": 0.76, "w": 0.08, "h": 0.10 } },
+    { "word": "Traktor", "box": { "x": 0.65, "y": 0.10, "w": 0.17, "h": 0.09 } },
+    { "word": "Heuballen", "box": { "x": 0.0, "y": 0.18, "w": 0.12, "h": 0.17 } },
+    { "word": "Schubkarre", "box": { "x": 0.24, "y": 0.68, "w": 0.14, "h": 0.09 } },
+    { "word": "Fahrrad", "box": { "x": 0.71, "y": 0.70, "w": 0.13, "h": 0.12 } },
+    { "word": "Igel", "box": { "x": 0.02, "y": 0.62, "w": 0.05, "h": 0.06 } },
+    { "word": "Leiter", "box": { "x": 0.16, "y": 0.28, "w": 0.07, "h": 0.29 } }
+  ]
+}

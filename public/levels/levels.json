@@ -1,7 +1,14 @@
 {
   "levels": [
-    "levels/reitturnier.json",
-    "levels/pferdeherde.json",
-    "levels/im-internet.json"
+    "levels/wettreiten.json",
+    "levels/pusta.json",
+    "levels/im-internet.json",
+    "levels/scheune.json",
+    "levels/steinbruch.json",
+    "levels/schloss-falkenstein.json",
+    "levels/reitplatz.json",
+    "levels/muehle.json",
+    "levels/martinshof.json",
+    "levels/ausritt.json"
   ]
 }

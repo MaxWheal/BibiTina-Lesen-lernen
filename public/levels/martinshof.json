@@ -1,0 +1,22 @@
+{
+  "id": "martinshof",
+  "title": "Der Martinshof",
+  "image": {
+    "src": "wimmelbilder/martinshof.jpeg",
+    "credit": ""
+  },
+  "words": [
+    { "word": "Scheune", "box": { "x": 0.53, "y": 0.04, "w": 0.44, "h": 0.42 } },
+    { "word": "Pferd", "box": { "x": 0.46, "y": 0.53, "w": 0.20, "h": 0.37 } },
+    { "word": "Pony", "box": { "x": 0.04, "y": 0.41, "w": 0.14, "h": 0.16 } },
+    { "word": "Traktor", "box": { "x": 0.82, "y": 0.32, "w": 0.17, "h": 0.14 } },
+    { "word": "Hahn", "box": { "x": 0.14, "y": 0.67, "w": 0.06, "h": 0.09 } },
+    { "word": "Katze", "box": { "x": 0.44, "y": 0.85, "w": 0.07, "h": 0.10 } },
+    { "word": "Hund", "box": { "x": 0.63, "y": 0.50, "w": 0.08, "h": 0.09 } },
+    { "word": "Sattel", "box": { "x": 0.73, "y": 0.58, "w": 0.08, "h": 0.11 } },
+    { "word": "Heuballen", "box": { "x": 0.74, "y": 0.72, "w": 0.12, "h": 0.11 } },
+    { "word": "Schubkarre", "box": { "x": 0.21, "y": 0.64, "w": 0.12, "h": 0.12 } },
+    { "word": "Igel", "box": { "x": 0.84, "y": 0.89, "w": 0.07, "h": 0.07 } },
+    { "word": "Gans", "box": { "x": 0.22, "y": 0.74, "w": 0.07, "h": 0.10 } }
+  ]
+}

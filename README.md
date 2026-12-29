@@ -29,6 +29,10 @@ gespeichert (`bibitina-lesen-lernen`).
 
 ## Neue Bilder hinzufügen – ohne Quellcode
 
+> **OpenCode-Runbook:** `instruction.md` enthält die vollständige,
+> selbsterklärende Anleitung zum Hinzufügen neuer Bilder (inkl.
+> interaktivem Editor) – ohne weitere Coderecherche.
+
 Alle Inhalte stecken in JSON-Dateien:
 
 1. Bild nach `public/wimmelbilder/` legen (oder eine externe URL nutzen).
