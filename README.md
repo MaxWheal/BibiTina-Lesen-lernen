@@ -73,3 +73,7 @@ npm run build      # Produktion in dist/lesen-lernen
 
 Die mitgelieferten Illustrationen in `public/wimmelbilder/` wurden
 KI-generiert (Gemini) und sind im Stil des Reiterhof-Themas gehalten.
+
+Das Favicon (`public/favicon.svg`) basiert auf dem Twemoji-„Pferdegesicht"
+(© Twitter und Mitwirkende, CC-BY 4.0,
+https://github.com/twitter/twemoji) auf einer Türkis-Karte.
