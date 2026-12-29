@@ -57,3 +57,39 @@ export const DEFAULT_SETTINGS: Settings = {
 export function displayWord(word: string, capitalLetters: boolean): string {
   return capitalLetters ? word.toUpperCase() : word;
 }
+
+/* ------------------------------------------------------------------ */
+/* Buchstaben-Training (letter learning mode)                          */
+/* ------------------------------------------------------------------ */
+
+/** All uppercase letters the training works with. */
+export const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+/**
+ * Letters that look similar in capital writing – distractors for the
+ * "which letter is it?" tasks (visual discrimination).
+ */
+export const LOOKALIKES: Record<string, string> = {
+  A: 'HNOV', B: 'PRDE', C: 'GOQU', D: 'PBOQ', E: 'FLTB', F: 'EPTT',
+  G: 'CQOS', H: 'ANMO', I: 'JLT', J: 'ILT', K: 'XRF', L: 'IJT',
+  M: 'NWHA', N: 'MWZH', O: 'QCGD', P: 'BRDF', Q: 'OCGD', R: 'BPKE',
+  S: 'ZB', T: 'ILJF', U: 'VWO', V: 'UWO', W: 'MVNU', X: 'KY',
+  Y: 'XV', Z: 'SN',
+};
+
+/**
+ * A simple German example word per letter ("A wie Auto") that is
+ * always available, even without any level words.
+ */
+export const LETTER_EXAMPLES: Record<string, string> = {
+  A: 'Auto', B: 'Ball', C: 'Clown', D: 'Dach', E: 'Elefant', F: 'Fisch',
+  G: 'Gabel', H: 'Haus', I: 'Igel', J: 'Joghurt', K: 'Katze', L: 'Löwe',
+  M: 'Mond', N: 'Nase', O: 'Ofen', P: 'Pferd', Q: 'Qualle', R: 'Rose',
+  S: 'Sonne', T: 'Tisch', U: 'Uhr', V: 'Vogel', W: 'Wolke',
+  X: 'Xylophon', Y: 'Yak', Z: 'Zebra',
+};
+
+/** Mastery of a single letter (Leitner box 0 = new/weak … 4 = safe). */
+export interface LetterProgress {
+  box: number;
+}

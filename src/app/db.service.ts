@@ -1,11 +1,12 @@
 import { Injectable, signal } from '@angular/core';
-import { DEFAULT_SETTINGS, Level, Settings } from './models';
+import { DEFAULT_SETTINGS, Level, LetterProgress, Settings } from './models';
 
 const DB_NAME = 'bibitina-lesen-lernen';
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 const SETTINGS_STORE = 'settings';
 const PROGRESS_STORE = 'progress';
 const CUSTOM_STORE = 'customLevels';
+const LETTER_STORE = 'letters';
 const CUSTOM_ORDER_KEY = '__order';
 
 /**
@@ -17,6 +18,8 @@ export class DbService {
   readonly settings = signal<Settings>({ ...DEFAULT_SETTINGS });
   readonly completedLevels = signal<string[]>([]);
   readonly customLevels = signal<Level[]>([]);
+  /** Leitner box (0..4) per letter for the letter-training mode. */
+  readonly letterBoxes = signal<Record<string, number>>({});
   readonly ready = signal(false);
 
   private db: IDBDatabase | null = null;
@@ -28,6 +31,28 @@ export class DbService {
       if (settings) this.settings.set({ ...DEFAULT_SETTINGS, ...settings });
       const progress = await this.get<{ completed: string[] }>(PROGRESS_STORE, 'progress');
       if (progress) this.completedLevels.set(progress.completed ?? []);
+
+      // Load every letter's Leitner box.
+      const boxes: Record<string, number> = {};
+      try {
+        const tx = this.db.transaction(LETTER_STORE, 'readonly');
+        const req = tx.objectStore(LETTER_STORE).openCursor();
+        await new Promise<void>((resolve, reject) => {
+          req.onsuccess = () => {
+            const cursor = req.result;
+            if (cursor) {
+              boxes[String(cursor.key)] = (cursor.value as LetterProgress).box ?? 0;
+              cursor.continue();
+            } else {
+              resolve();
+            }
+          };
+          req.onerror = () => reject(req.error);
+        });
+      } catch {
+        // store may be missing in old databases – ignore
+      }
+      this.letterBoxes.set(boxes);
 
       // Rebuild the custom level list in the stored order.
       const order = (await this.get<string[]>(CUSTOM_STORE, CUSTOM_ORDER_KEY)) ?? [];
@@ -55,6 +80,33 @@ export class DbService {
     const next = [...completed, levelId];
     this.completedLevels.set(next);
     await this.put(PROGRESS_STORE, 'progress', { completed: next }).catch(() => undefined);
+  }
+
+  /** Stores the new Leitner box for one letter. */
+  async saveLetterBox(letter: string, box: number): Promise<void> {
+    this.letterBoxes.update((b) => ({ ...b, [letter]: box }));
+    await this.put(LETTER_STORE, letter, { box } satisfies LetterProgress).catch(() => undefined);
+  }
+
+  /** Deletes every saved game data: settings, progress, custom levels, letter boxes. */
+  async clearAll(): Promise<void> {
+    this.settings.set({ ...DEFAULT_SETTINGS });
+    this.completedLevels.set([]);
+    this.customLevels.set([]);
+    this.letterBoxes.set({});
+    if (!this.db) return;
+    const tx = this.db.transaction(
+      [SETTINGS_STORE, PROGRESS_STORE, CUSTOM_STORE, LETTER_STORE],
+      'readwrite',
+    );
+    tx.objectStore(SETTINGS_STORE).clear();
+    tx.objectStore(PROGRESS_STORE).clear();
+    tx.objectStore(CUSTOM_STORE).clear();
+    tx.objectStore(LETTER_STORE).clear();
+    await new Promise<void>((resolve, reject) => {
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    }).catch(() => undefined);
   }
 
   async saveCustomLevel(level: Level): Promise<void> {
@@ -91,6 +143,7 @@ export class DbService {
         if (!db.objectStoreNames.contains(SETTINGS_STORE)) db.createObjectStore(SETTINGS_STORE);
         if (!db.objectStoreNames.contains(PROGRESS_STORE)) db.createObjectStore(PROGRESS_STORE);
         if (!db.objectStoreNames.contains(CUSTOM_STORE)) db.createObjectStore(CUSTOM_STORE);
+        if (!db.objectStoreNames.contains(LETTER_STORE)) db.createObjectStore(LETTER_STORE);
       };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
