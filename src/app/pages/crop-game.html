@@ -28,7 +28,7 @@
                   [class.nope]="wrongChoice() === choice"
                   (click)="choose(choice)"
                 >
-                  {{ choice }}
+                  <span class="first-letter">{{ choice.charAt(0) }}</span><span>{{ choice.slice(1) }}</span>
                 </button>
               }
             </div>

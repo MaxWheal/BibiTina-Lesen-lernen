@@ -55,6 +55,9 @@ export class CropGame implements OnInit {
     return q ? displayWord(q.entry.word, this.caps()) : '';
   });
 
+  /** Current viewport size, so the crop can be scaled to fit without scrolling */
+  private readonly viewport = signal({ w: window.innerWidth, h: window.innerHeight });
+
   /** CSS for the zoomed crop of the current word's box */
   readonly cropStyle = computed(() => {
     const q = this.current();
@@ -69,10 +72,21 @@ export class CropGame implements OnInit {
       'background-size': `${sizeX}% ${sizeY}%`,
       'background-position': `${posX}% ${posY}%`,
       'aspect-ratio': `${Math.max(w, 0.05)} / ${Math.max(h, 0.05)}`,
+      'width': `${this.cropWidth(w, h)}px`,
     };
   });
 
+  /** Crop width so that the whole page fits into the viewport without vertical scrolling */
+  private cropWidth(w: number, h: number): number {
+    const { w: vw, h: vh } = this.viewport();
+    const ratio = Math.max(w, 0.05) / Math.max(h, 0.05);
+    const maxWidth = Math.min(480, vw - 2 * 16 - 8);
+    const availableHeight = Math.max(vh - 580, 120);
+    return Math.round(Math.max(120, Math.min(maxWidth, availableHeight * ratio)));
+  }
+
   async ngOnInit(): Promise<void> {
+    window.addEventListener('resize', this.onResize);
     const id = this.route.snapshot.paramMap.get('id');
     try {
       const found = await this.levelService.getLevel(id ?? '');
@@ -87,6 +101,9 @@ export class CropGame implements OnInit {
       this.error.set('Das Spiel konnte nicht geladen werden.');
     }
   }
+
+  private readonly onResize = (): void =>
+    this.viewport.set({ w: window.innerWidth, h: window.innerHeight });
 
   startRound(): void {
     const level = this.level();
@@ -174,3 +191,4 @@ export class CropGame implements OnInit {
     }
   }
 }
+// fit-check
