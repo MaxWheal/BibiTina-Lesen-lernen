@@ -42,6 +42,7 @@ const LOCAL_IMAGES = [
   'wimmelbilder/mühle.jpeg',
   'wimmelbilder/martinshof.jpeg',
   'wimmelbilder/ausritt.jpeg',
+  'wimmelbilder/felix-geburt.jpeg',
 ];
 
 @Component({
