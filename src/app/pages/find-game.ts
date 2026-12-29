@@ -47,13 +47,20 @@ export class FindGame implements OnInit {
 
   async ngOnInit(): Promise<void> {
     const id = this.route.snapshot.paramMap.get('id');
+    // Optional ?word=Hund filter: only ask for that word, rotating through
+    // every box it appears in. Useful for testing duplicate-word levels.
+    const wordFilter = this.route.snapshot.queryParamMap.get('word')?.toLowerCase();
     try {
       const found = await this.levelService.getLevel(id ?? '');
       if (found) {
         const level = found.level;
         this.level.set(level);
         // Fewest letters first: easy wins build confidence.
-        const words = [...level.words].sort((a, b) => a.word.length - b.word.length);
+        let words = [...level.words].sort((a, b) => a.word.length - b.word.length);
+        if (wordFilter) {
+          const matching = words.filter((w) => w.word.toLowerCase() === wordFilter);
+          if (matching.length > 0) words = matching;
+        }
         this.boardWords.set(words.map((entry) => ({ entry, found: false })));
         this.current.set(words[0] ?? null);
         return;
@@ -73,15 +80,22 @@ export class FindGame implements OnInit {
     const relY = (point.clientY - rect.top) / rect.height;
     const target = this.current()!;
     const pad = 0.015; // a little tolerance for small fingers
-    const hit =
-      relX >= target.box.x - pad &&
-      relX <= target.box.x + target.box.w + pad &&
-      relY >= target.box.y - pad &&
-      relY <= target.box.y + target.box.h + pad;
+    // The same word can appear several times in the picture — every
+    // unfound box with that word is a valid answer.
+    const hitEntry = this.boardWords().find(
+      (w) =>
+        !w.found &&
+        w.entry.word === target.word &&
+        relX >= w.entry.box.x - pad &&
+        relX <= w.entry.box.x + w.entry.box.w + pad &&
+        relY >= w.entry.box.y - pad &&
+        relY <= w.entry.box.y + w.entry.box.h + pad,
+    );
+    const hit = hitEntry !== undefined;
     this.feedback.set(hit ? 'hit' : 'miss');
     if (hit) {
       this.boardWords.update((words) =>
-        words.map((w) => (w.entry === target ? { ...w, found: true } : w)),
+        words.map((w) => (w === hitEntry ? { ...w, found: true } : w)),
       );
       const next = this.boardWords().find((w) => !w.found);
       if (next) {
