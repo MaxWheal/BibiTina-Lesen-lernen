@@ -3,6 +3,14 @@
 } @else if (error()) {
   <p class="hint">{{ error() }}</p>
 } @else {
+  <a routerLink="/buchstaben" class="letter-banner">
+    <span class="icon">🔤</span>
+    <span class="text">
+      <strong>Buchstaben-Training</strong>
+      <small>Buchstaben lernen und üben – mit Sternen zum Sammeln</small>
+    </span>
+    <span class="go">Los! →</span>
+  </a>
   <div class="cards">
     @for (card of cards(); track card.level.id) {
       <article class="card" [class.done]="card.completed">
@@ -26,8 +34,4 @@
       </article>
     }
   </div>
-  <nav class="footer-links">
-    <a routerLink="/einstellungen" class="settings-link">⚙️ Einstellungen</a>
-    <a routerLink="/editor" class="settings-link">✏️ Bilder &amp; Wörter bearbeiten</a>
-  </nav>
 }

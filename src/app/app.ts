@@ -1,17 +1,18 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, RouterLink } from '@angular/router';
 import { DbService } from './db.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink],
   template: `
     <div class="app-shell">
       <header class="app-header">
-        <a routerLink="/" class="brand">
+        <a routerLink="/" class="brand" aria-label="Zur Startseite">
           <span class="brand-horse" aria-hidden="true">🐴</span>
           <span class="brand-text">Lesen lernen<br /><small>auf dem Reiterhof</small></span>
         </a>
+        <a routerLink="/einstellungen" class="gear" aria-label="Einstellungen">⚙️</a>
       </header>
       <main><router-outlet /></main>
     </div>
@@ -27,6 +28,19 @@ import { DbService } from './db.service';
       color: #fff;
       padding: 0.75rem 1rem;
       box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .gear {
+      font-size: 1.7rem;
+      text-decoration: none;
+      line-height: 1;
+      padding: 0.25rem;
+      border-radius: 12px;
+      transition: transform 0.1s;
+
+      &:active { transform: scale(0.9) rotate(20deg); }
     }
     .brand {
       display: inline-flex;

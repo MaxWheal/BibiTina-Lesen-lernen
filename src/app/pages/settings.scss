@@ -26,6 +26,12 @@ h1 {
   padding: 1.25rem 1.5rem;
   margin-bottom: 1.25rem;
 
+  &.danger {
+    border: 3px solid #ef5350;
+
+    p { color: var(--ink-soft); }
+  }
+
   h2 {
     margin-top: 0;
     font-family: var(--font-fun);
@@ -39,6 +45,10 @@ h1 {
     letter-spacing: 0.08em;
     color: var(--ink);
   }
+}
+
+.danger-btn {
+  background: linear-gradient(180deg, #ef5350, #c62828);
 }
 
 .toggle {

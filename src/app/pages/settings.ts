@@ -14,6 +14,7 @@ export class SettingsPage {
 
   readonly settings = this.db.settings;
   readonly saved = signal(false);
+  readonly cleared = signal(false);
 
   readonly cropModes: { value: CropTaskMode; label: string }[] = [
     { value: 'mixed', label: 'Abwechselnd (empfohlen)' },
@@ -28,6 +29,14 @@ export class SettingsPage {
 
   setCropMode(mode: string): void {
     this.save({ ...this.settings(), cropTaskMode: mode as CropTaskMode });
+  }
+
+  async clearData(): Promise<void> {
+    if (!confirm('Wirklich ALLE Daten löschen? Geschaffte Spiele, Sterne, eigene Bilder und Einstellungen werden entfernt.')) {
+      return;
+    }
+    await this.db.clearAll();
+    this.cleared.set(true);
   }
 
   private async save(settings: Settings): Promise<void> {

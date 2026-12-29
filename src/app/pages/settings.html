@@ -40,6 +40,27 @@
   </div>
 </section>
 
+<section class="panel">
+  <h2>Bilder &amp; Wörter bearbeiten</h2>
+  <p>Eigene Bilder und Wörter hinzufügen oder bestehende ändern.</p>
+  <a routerLink="/editor" class="btn btn-turquoise">✏️ Zum Editor</a>
+</section>
+
+<section class="panel danger">
+  <h2>Daten löschen</h2>
+  <p>
+    Löscht alle gespeicherten Daten auf diesem Gerät: geschaffte Spiele,
+    Buchstaben-Sterne, eigene Bilder und alle Einstellungen.
+  </p>
+  @if (cleared()) {
+    <p class="saved">Alle Daten gelöscht ✓</p>
+  } @else {
+    <button type="button" class="btn danger-btn" (click)="clearData()">
+      🗑️ Alle Daten löschen
+    </button>
+  }
+</section>
+
 @if (saved()) {
   <p class="saved">Gespeichert ✓</p>
 }
