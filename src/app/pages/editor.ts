@@ -215,6 +215,26 @@ export class EditorPage implements OnInit {
     this.selectedIdx.set(words.length - 1);
   }
 
+  /** Duplicates a box (with its word), slightly offset so both stay visible. */
+  duplicateBox(idx: number): void {
+    const lv = this.editing();
+    if (!lv) return;
+    const src = lv.words[idx];
+    if (!src) return;
+    const offset = 0.02;
+    const clone = {
+      word: src.word,
+      box: {
+        ...src.box,
+        x: round3(clamp(src.box.x + offset, 0, 1 - src.box.w)),
+        y: round3(clamp(src.box.y + offset, 0, 1 - src.box.h)),
+      },
+    };
+    const words = [...lv.words.slice(0, idx + 1), clone, ...lv.words.slice(idx + 1)];
+    this.editing.set({ ...lv, words });
+    this.selectedIdx.set(idx + 1);
+  }
+
   patchWord(idx: number, word: string): void {
     const lv = this.editing();
     if (!lv) return;
@@ -280,6 +300,20 @@ export class EditorPage implements OnInit {
     const box = this.editing()?.words[idx]?.box;
     if (!box) return;
     this.startDrag('resize', idx, { ...box }, e);
+  }
+
+  /** + button: duplicate the box without starting a drag. */
+  onDuplicateDown(e: PointerEvent, idx: number): void {
+    e.stopPropagation();
+    e.preventDefault();
+    this.duplicateBox(idx);
+  }
+
+  /** × button: delete the box without starting a drag. */
+  onDeleteDown(e: PointerEvent, idx: number): void {
+    e.stopPropagation();
+    e.preventDefault();
+    this.deleteBox(idx);
   }
 
   private startDrag(

@@ -64,6 +64,16 @@
               (pointerdown)="onBoxDown($event, $index)"
             >
               <span class="bbox-label">{{ w.word || $index + 1 }}</span>
+              <span
+                class="bbox-btn duplicate"
+                title="Kästchen duplizieren"
+                (pointerdown)="onDuplicateDown($event, $index)"
+              >+</span>
+              <span
+                class="bbox-btn delete"
+                title="Kästchen löschen"
+                (pointerdown)="onDeleteDown($event, $index)"
+              >×</span>
               <span class="bbox-handle" (pointerdown)="onHandleDown($event, $index)"></span>
             </div>
           }

@@ -184,8 +184,8 @@ h1 {
 
     .bbox-handle {
       position: absolute;
-      right: -8px;
-      bottom: -8px;
+      right: -11px;
+      bottom: -11px;
       width: 18px;
       height: 18px;
       border-radius: 50%;
@@ -193,6 +193,40 @@ h1 {
       border: 3px solid var(--bibi-magenta);
       cursor: nwse-resize;
       touch-action: none;
+      box-sizing: border-box;
+    }
+
+    .bbox-btn {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--bibi-turquoise);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      box-sizing: border-box;
+
+      &:active { transform: scale(0.9); }
+
+      &.duplicate {
+        left: -12px;
+        bottom: -12px;
+      }
+
+      &.delete {
+        right: -12px;
+        top: -12px;
+        border-color: #ef5350;
+        color: #c62828;
+      }
     }
   }
 }
