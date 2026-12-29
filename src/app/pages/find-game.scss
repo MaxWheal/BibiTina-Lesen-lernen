@@ -46,6 +46,9 @@
 
 .board {
   position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow);
@@ -55,8 +58,11 @@
 
   img {
     display: block;
-    width: 100%;
+    width: auto;
     height: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 330px);
+    margin: 0 auto;
     pointer-events: none;
   }
 
