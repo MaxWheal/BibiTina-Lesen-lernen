@@ -279,8 +279,10 @@ export class EditorPage implements OnInit {
   onOverlayDown(e: PointerEvent): void {
     if (e.button !== 0) return;
     const rect = this.overlayEl().nativeElement.getBoundingClientRect();
-    const x = round3(clamp((e.clientX - rect.left) / rect.width, 0, 0.9));
-    const y = round3(clamp((e.clientY - rect.top) / rect.height, 0, 0.9));
+    // Center the new box on the click position, not with its corner there.
+    const size = 0.08;
+    const x = round3(clamp((e.clientX - rect.left) / rect.width - size / 2, 0, 1 - size));
+    const y = round3(clamp((e.clientY - rect.top) / rect.height - size / 2, 0, 1 - size));
     this.addBox(x, y);
   }
 

@@ -64,17 +64,19 @@
               (pointerdown)="onBoxDown($event, $index)"
             >
               <span class="bbox-label">{{ w.word || $index + 1 }}</span>
-              <span
-                class="bbox-btn duplicate"
-                title="Kästchen duplizieren"
-                (pointerdown)="onDuplicateDown($event, $index)"
-              >+</span>
-              <span
-                class="bbox-btn delete"
-                title="Kästchen löschen"
-                (pointerdown)="onDeleteDown($event, $index)"
-              >×</span>
-              <span class="bbox-handle" (pointerdown)="onHandleDown($event, $index)"></span>
+              @if (selectedIdx() === $index) {
+                <span
+                  class="bbox-btn duplicate"
+                  title="Kästchen duplizieren"
+                  (pointerdown)="onDuplicateDown($event, $index)"
+                >+</span>
+                <span
+                  class="bbox-btn delete"
+                  title="Kästchen löschen"
+                  (pointerdown)="onDeleteDown($event, $index)"
+                >×</span>
+                <span class="bbox-handle" (pointerdown)="onHandleDown($event, $index)"></span>
+              }
             </div>
           }
         </div>
@@ -84,6 +86,40 @@
       </div>
 
       <div class="side">
+        @if (selBox(); as b) {
+          <section class="panel">
+            <h2>Kästchen {{ (selectedIdx() ?? 0) + 1 }} – Feineinstellung</h2>
+            <label class="field">
+              <span>Wort</span>
+              <input
+                [value]="selWord()?.word ?? ''"
+                (input)="patchWord(selectedIdx()!, $any($event.target).value)"
+                placeholder="Wort"
+              />
+            </label>
+            <div class="fields-grid">
+              @for (field of boxFields; track field.key) {
+                <label class="field">
+                  <span>{{ field.label }}</span>
+                  <input
+                    type="number"
+                    [step]="field.step"
+                    [min]="field.min"
+                    [max]="field.max"
+                    [value]="b[field.key]"
+                    (input)="setBoxNum(selectedIdx()!, field.key, $any($event.target).value)"
+                  />
+                </label>
+              }
+            </div>
+            <p class="muted">Werte sind Bruchteile des Bildes (0–1).</p>
+            <div class="row">
+              <button class="btn ghost small" (click)="duplicateBox(selectedIdx()!)">⧉ Duplizieren</button>
+              <button class="btn danger small" (click)="deleteBox(selectedIdx()!)">✕ Löschen</button>
+            </div>
+          </section>
+        }
+
         <section class="panel">
           <h2>Bild</h2>
           <label class="field">
@@ -137,25 +173,6 @@
           }
         </section>
 
-        @if (selBox(); as b) {
-          <section class="panel">
-            <h2>Kästchen {{ (selectedIdx() ?? 0) + 1 }} – Feineinstellung</h2>
-            @for (field of boxFields; track field.key) {
-              <label class="field">
-                <span>{{ field.label }}</span>
-                <input
-                  type="number"
-                  [step]="field.step"
-                  [min]="field.min"
-                  [max]="field.max"
-                  [value]="b[field.key]"
-                  (input)="setBoxNum(selectedIdx()!, field.key, $any($event.target).value)"
-                />
-              </label>
-            }
-            <p class="muted">Werte sind Bruchteile des Bildes (0–1).</p>
-          </section>
-        }
       </div>
     </div>
   </section>
