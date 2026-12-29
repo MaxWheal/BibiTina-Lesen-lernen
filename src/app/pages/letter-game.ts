@@ -9,6 +9,8 @@ type TaskType = 'match' | 'word';
 interface Task {
   letter: string;
   type: TaskType;
+  /** true for the very first task of a letter → learning card is shown first */
+  first: boolean;
   /** letter choices for 'match' tasks */
   choices: string[];
   /** word choices (with picture) for 'word' tasks */
@@ -23,7 +25,8 @@ interface WordChoice {
 }
 
 const MAX_BOX = 4;
-const TASKS_PER_SESSION = 8;
+/** Each letter is trained in 3 steps: card → match → word. */
+const LETTERS_PER_SESSION = 3;
 
 function shuffled<T>(items: T[]): T[] {
   const copy = [...items];
@@ -130,20 +133,24 @@ export class LetterGame implements OnInit {
     const picked = [
       ...shuffled(weak),
       ...shuffled(known).slice(0, 1),
-    ].slice(0, TASKS_PER_SESSION);
+    ].slice(0, LETTERS_PER_SESSION);
 
-    const types: TaskType[] = ['match', 'word'];
-    const tasks = picked.map((l, i) =>
-      this.buildTask(l.letter, types[i % types.length]),
-    );
+    // Every letter always goes through the same 3 steps:
+    // 1. learning card (letter + picture), 2. find the same letter, 3. find
+    // the picture whose word starts with the letter.
+    const tasks: Task[] = [];
+    for (const l of picked) {
+      tasks.push(this.buildTask(l.letter, 'match', true));
+      tasks.push(this.buildTask(l.letter, 'word', false));
+    }
     this.tasks.set(tasks);
     this.index.set(0);
     this.prepareTask();
   }
 
-  private buildTask(letter: string, type: TaskType): Task {
+  private buildTask(letter: string, type: TaskType, first: boolean): Task {
     if (type === 'word') {
-      return { letter, type, choices: [], wordChoices: this.wordChoices(letter) };
+      return { letter, type, first, choices: [], wordChoices: this.wordChoices(letter) };
     }
     const others = shuffled(
       ((LOOKALIKES[letter] ?? '') + LETTERS.join(''))
@@ -154,6 +161,7 @@ export class LetterGame implements OnInit {
     return {
       letter,
       type,
+      first,
       choices: shuffled([letter, ...distractors]),
       wordChoices: [],
     };
@@ -180,8 +188,8 @@ export class LetterGame implements OnInit {
     if (!t) return;
     this.wrongChoice.set(null);
     this.correct.set(false);
-    // New letters (box 0) first get a learning card.
-    this.showCard.set((this.boxes()[t.letter] ?? 0) === 0);
+    // Each letter starts with its learning card (letter + picture).
+    this.showCard.set(!!t.first);
   }
 
   continueAfterCard(): void {

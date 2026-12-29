@@ -12,7 +12,7 @@
     <a routerLink="/" class="back">← Beenden</a>
     <section class="stage">
       @if (showCard()) {
-        <p class="prompt">Neuer Buchstabe!</p>
+        <p class="prompt">Merk dir diesen Buchstaben!</p>
         <div class="big-letter">{{ t.letter }}</div>
         @if (exampleFor(t.letter); as ex) {
           <div class="example-card">
