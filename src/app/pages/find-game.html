@@ -1,0 +1,43 @@
+@if (error()) {
+  <p class="hint">{{ error() }}</p>
+} @else if (!level()) {
+  <p class="hint">Lade … 🐴</p>
+} @else {
+  <a routerLink="/" class="back">← Andere Spiele</a>
+
+  @if (allFound()) {
+    <section class="success">
+      <h1>🎉 Super gemacht!</h1>
+      <p>Du hast alles gefunden:</p>
+      <p class="found-list">{{ foundDisplayList().join(' · ') }}</p>
+      <a routerLink="/" class="btn btn-pink">Zurück zu den Spielen</a>
+    </section>
+  } @else {
+    <section class="task">
+      <p class="prompt">Suche auf dem Bild:</p>
+      <p class="target" [class.hit]="feedback() === 'hit'" [class.miss]="feedback() === 'miss'">
+        {{ currentDisplay() }}
+      </p>
+    </section>
+
+    <div
+      #board
+      class="board"
+      [class.shake]="feedback() === 'miss'"
+      (click)="onBoardClick($event)"
+    >
+      <img [src]="level()!.image.src" [alt]="level()!.title" draggable="false" />
+      @for (w of boardWords(); track w.entry.word) {
+        @if (w.found) {
+          <span
+            class="marker"
+            [style.left.%]="(w.entry.box.x + w.entry.box.w / 2) * 100"
+            [style.top.%]="(w.entry.box.y + w.entry.box.h / 2) * 100"
+          >✓</span>
+        }
+      }
+    </div>
+
+    <p class="progress">✔ {{ foundCount() }} von {{ totalCount() }} gefunden</p>
+  }
+}

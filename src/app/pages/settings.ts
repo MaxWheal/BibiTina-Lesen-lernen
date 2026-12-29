@@ -1,0 +1,38 @@
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { DbService } from '../db.service';
+import { CropTaskMode, Settings } from '../models';
+
+@Component({
+  selector: 'app-settings',
+  imports: [RouterLink],
+  templateUrl: './settings.html',
+  styleUrl: './settings.scss',
+})
+export class SettingsPage {
+  private readonly db = inject(DbService);
+
+  readonly settings = this.db.settings;
+  readonly saved = signal(false);
+
+  readonly cropModes: { value: CropTaskMode; label: string }[] = [
+    { value: 'mixed', label: 'Abwechselnd (empfohlen)' },
+    { value: 'word', label: 'Wort aussuchen' },
+    { value: 'letter', label: 'Anfangsbuchstabe wählen' },
+    { value: 'type', label: 'Wort eintippen (schwer)' },
+  ];
+
+  toggleCaps(): void {
+    this.save({ ...this.settings(), capitalLetters: !this.settings().capitalLetters });
+  }
+
+  setCropMode(mode: string): void {
+    this.save({ ...this.settings(), cropTaskMode: mode as CropTaskMode });
+  }
+
+  private async save(settings: Settings): Promise<void> {
+    await this.db.saveSettings(settings);
+    this.saved.set(true);
+    setTimeout(() => this.saved.set(false), 1500);
+  }
+}

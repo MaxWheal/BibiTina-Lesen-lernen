@@ -1,0 +1,132 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "chrome-devtools": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--browserUrl",
+        "http://localhost:9222"
+      ]
+    }
+  },
+  "permissions": [
+    {
+      "action": "shell",
+      "resource": "git *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "grep *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "head *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git -C *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "npx tsc *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "refname:short *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "subject *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "npx node *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "node *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "dotnet test *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "dotnet run *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "dotnet build *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "npx ng *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "python *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "wpadmin *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "wpadmin",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Test-Path *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Get-Content *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Select-String *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Select-Object *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Test-NetConnection *",
+      "effect": "allow"
+    },
+    {
+      "action": "excel_excel_describe_sheets",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "excel_excel_read_sheet",
+      "resource": "*",
+      "effect": "allow"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<a routerLink="/" class="back">← Zurück</a>
+<h1>⚙️ Einstellungen</h1>
+
+<section class="panel">
+  <h2>Große Buchstaben</h2>
+  <p>
+    Zeigt alle Wörter NUR MIT GROSSEN BUCHSTABEN an. So stört das Spielen
+    nicht beim Lesenlernen, denn in der Fibel werden zuerst die großen
+    (Versal-)Buchstaben gelernt.
+  </p>
+  <button
+    type="button"
+    class="toggle"
+    [class.on]="settings().capitalLetters"
+    (click)="toggleCaps()"
+    role="switch"
+    [attr.aria-checked]="settings().capitalLetters"
+  >
+    <span class="knob"></span>
+    <span class="state">{{ settings().capitalLetters ? 'AN' : 'AUS' }}</span>
+  </button>
+  <p class="preview">So sieht es aus: <strong>{{ settings().capitalLetters ? 'PFERD' : 'Pferd' }}</strong></p>
+</section>
+
+<section class="panel">
+  <h2>Bildausschnitt-Spiel: Aufgabentyp</h2>
+  <p>Was soll das Kind beim Bildausschnitt machen?</p>
+  <div class="modes">
+    @for (mode of cropModes; track mode.value) {
+      <label class="mode" [class.selected]="settings().cropTaskMode === mode.value">
+        <input
+          type="radio"
+          name="cropMode"
+          [checked]="settings().cropTaskMode === mode.value"
+          (change)="setCropMode(mode.value)"
+        />
+        {{ mode.label }}
+      </label>
+    }
+  </div>
+</section>
+
+@if (saved()) {
+  <p class="saved">Gespeichert ✓</p>
+}

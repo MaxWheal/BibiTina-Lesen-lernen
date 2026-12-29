@@ -1,0 +1,33 @@
+@if (loading()) {
+  <p class="hint">Lade Spiele … 🐴</p>
+} @else if (error()) {
+  <p class="hint">{{ error() }}</p>
+} @else {
+  <div class="cards">
+    @for (card of cards(); track card.level.id) {
+      <article class="card" [class.done]="card.completed">
+        <div class="thumb" [style.background-image]="'url(' + card.level.image.src + ')'"></div>
+        <h2>{{ card.level.title }}</h2>
+        @if (card.source === 'custom') {
+          <p class="badge custom">✏️ eigenes Bild</p>
+        }
+        <p class="samples">{{ card.sampleWords.join(' · ') }} …</p>
+        @if (card.completed) {
+          <p class="badge">⭐ geschafft!</p>
+        }
+        <div class="actions">
+          <a class="btn btn-pink" [routerLink]="['/level', card.level.id, 'wortsuche']">
+            🔍 Wortsuche
+          </a>
+          <a class="btn btn-turquoise" [routerLink]="['/level', card.level.id, 'bildausschnitt']">
+            🧩 Bildausschnitt
+          </a>
+        </div>
+      </article>
+    }
+  </div>
+  <nav class="footer-links">
+    <a routerLink="/einstellungen" class="settings-link">⚙️ Einstellungen</a>
+    <a routerLink="/editor" class="settings-link">✏️ Bilder &amp; Wörter bearbeiten</a>
+  </nav>
+}

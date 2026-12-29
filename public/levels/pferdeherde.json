@@ -1,0 +1,25 @@
+{
+  "id": "pferdeherde",
+  "title": "Auf der Koppel",
+  "image": {
+    "src": "wimmelbilder/pferdeherde.jpeg",
+    "credit": ""
+  },
+  "words": [
+    { "word": "Storch", "box": { "x": 0.03, "y": 0.05, "w": 0.11, "h": 0.15 } },
+    { "word": "Fahrrad", "box": { "x": 0.18, "y": 0.34, "w": 0.08, "h": 0.08 } },
+    { "word": "Hahn", "box": { "x": 0.40, "y": 0.40, "w": 0.06, "h": 0.09 } },
+    { "word": "Katze", "box": { "x": 0.12, "y": 0.65, "w": 0.08, "h": 0.08 } },
+    { "word": "Hund", "box": { "x": 0.01, "y": 0.48, "w": 0.09, "h": 0.09 } },
+    { "word": "Gans", "box": { "x": 0.77, "y": 0.66, "w": 0.06, "h": 0.08 } },
+    { "word": "Ente", "box": { "x": 0.73, "y": 0.68, "w": 0.05, "h": 0.07 } },
+    { "word": "Melone", "box": { "x": 0.85, "y": 0.84, "w": 0.11, "h": 0.09 } },
+    { "word": "Sonnenblume", "box": { "x": 0.89, "y": 0.63, "w": 0.07, "h": 0.11 } },
+    { "word": "Feuer", "box": { "x": 0.04, "y": 0.80, "w": 0.08, "h": 0.09 } },
+    { "word": "Sattel", "box": { "x": 0.15, "y": 0.52, "w": 0.06, "h": 0.08 } },
+    { "word": "Kühe", "box": { "x": 0.69, "y": 0.29, "w": 0.11, "h": 0.09 } },
+    { "word": "Igel", "box": { "x": 0.90, "y": 0.58, "w": 0.05, "h": 0.05 } },
+    { "word": "Eimer", "box": { "x": 0.05, "y": 0.72, "w": 0.06, "h": 0.07 } },
+    { "word": "Heuwagen", "box": { "x": 0.32, "y": 0.33, "w": 0.11, "h": 0.09 } }
+  ]
+}

@@ -1,0 +1,152 @@
+<a routerLink="/" class="back">← Zurück</a>
+<h1>✏️ Bilder &amp; Wörter bearbeiten</h1>
+
+@if (!editing()) {
+  <section class="panel">
+    <div class="row">
+      <button class="btn btn-pink" (click)="startNew()">➕ Neues Level anlegen</button>
+      <button class="btn ghost" (click)="exportAll()">⬇ Eigene Level exportieren</button>
+    </div>
+
+    @if (listMessage()) {
+      <p class="list-message">{{ listMessage() }}</p>
+    }
+
+    <div class="level-list">
+      @for (entry of list(); track entry.level.id) {
+        <button class="level-item" (click)="editLevel(entry.level)">
+          <span
+            class="thumb"
+            [style.background-image]="'url(' + entry.level.image.src + ')'"
+          ></span>
+          <span class="meta">
+            <strong>{{ entry.level.title }}</strong>
+            <small>{{ entry.level.words.length }} Wörter{{ entry.source === 'custom' ? ' · eigenes Bild' : '' }}</small>
+          </span>
+          <span class="edit-hint">Bearbeiten →</span>
+        </button>
+      }
+    </div>
+  </section>
+} @else {
+  <section class="editor">
+    <div class="topbar">
+      <button class="btn ghost" (click)="cancel()">← Abbrechen</button>
+      <input
+        class="title-input"
+        [value]="editing()!.title"
+        (input)="setTitle($any($event.target).value)"
+        placeholder="Titel des Bildes"
+      />
+      <button class="btn btn-turquoise" (click)="save()">💾 Speichern</button>
+      <button class="btn ghost" (click)="exportLevel()">⬇ Exportieren</button>
+      @if (currentSource() === 'custom') {
+        <button class="btn danger" (click)="confirmDelete()">🗑 Löschen</button>
+      }
+    </div>
+
+    @if (message()) {
+      <p class="message">{{ message() }}</p>
+    }
+
+    <div class="editor-grid">
+      <div class="canvas-wrap">
+        <div class="overlay" #overlay (pointerdown)="onOverlayDown($event)">
+          <img [src]="editing()!.image.src" alt="" draggable="false" />
+          @for (w of editing()!.words; track $index) {
+            <div
+              class="bbox"
+              [class.selected]="selectedIdx() === $index"
+              [style.left.%]="w.box.x * 100"
+              [style.top.%]="w.box.y * 100"
+              [style.width.%]="w.box.w * 100"
+              [style.height.%]="w.box.h * 100"
+              (pointerdown)="onBoxDown($event, $index)"
+            >
+              <span class="bbox-label">{{ w.word || $index + 1 }}</span>
+              <span class="bbox-handle" (pointerdown)="onHandleDown($event, $index)"></span>
+            </div>
+          }
+        </div>
+        <p class="canvas-note">
+          Aufs Bild tippen = neues Kästchen · Kästchen ziehen = verschieben · Ecke ziehen = Größe
+        </p>
+      </div>
+
+      <div class="side">
+        <section class="panel">
+          <h2>Bild</h2>
+          <label class="field">
+            <span>Bild-URL</span>
+            <input
+              [value]="imageSrcInput()"
+              (input)="imageSrcInput.set($any($event.target).value)"
+              placeholder="https://… oder Pfad"
+            />
+          </label>
+          <div class="row">
+            <button class="btn ghost small" (click)="applyImageUrl()">URL übernehmen</button>
+            <label class="btn ghost small upload">
+              📁 Datei laden
+              <input type="file" accept="image/*" (change)="onFileChange($event)" />
+            </label>
+          </div>
+          <div class="thumbs">
+            @for (p of localImages; track p) {
+              <button
+                class="thumb-btn"
+                [class.active]="editing()!.image.src === p"
+                (click)="setImageLocal(p)"
+              >
+                <img [src]="p" alt="" />
+              </button>
+            }
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Wörter ({{ editing()!.words.length }})</h2>
+          @if (editing()!.words.length === 0) {
+            <p class="muted">Noch keine Wörter. Tippe auf das Bild, um Kästchen anzulegen.</p>
+          }
+          @for (w of editing()!.words; track $index) {
+            <div
+              class="word-row"
+              [class.active]="selectedIdx() === $index"
+              (click)="selectedIdx.set($index)"
+            >
+              <span class="idx">{{ $index + 1 }}</span>
+              <input
+                [value]="w.word"
+                (input)="patchWord($index, $any($event.target).value)"
+                (click)="$event.stopPropagation()"
+                placeholder="Wort"
+              />
+              <button class="del" (click)="$event.stopPropagation(); deleteBox($index)">✕</button>
+            </div>
+          }
+        </section>
+
+        @if (selBox(); as b) {
+          <section class="panel">
+            <h2>Kästchen {{ (selectedIdx() ?? 0) + 1 }} – Feineinstellung</h2>
+            @for (field of boxFields; track field.key) {
+              <label class="field">
+                <span>{{ field.label }}</span>
+                <input
+                  type="number"
+                  [step]="field.step"
+                  [min]="field.min"
+                  [max]="field.max"
+                  [value]="b[field.key]"
+                  (input)="setBoxNum(selectedIdx()!, field.key, $any($event.target).value)"
+                />
+              </label>
+            }
+            <p class="muted">Werte sind Bruchteile des Bildes (0–1).</p>
+          </section>
+        }
+      </div>
+    </div>
+  </section>
+}

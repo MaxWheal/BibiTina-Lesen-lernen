@@ -1,0 +1,74 @@
+@if (error()) {
+  <p class="hint">{{ error() }}</p>
+} @else if (!level()) {
+  <p class="hint">Lade … 🐴</p>
+} @else {
+  <a routerLink="/" class="back">← Andere Spiele</a>
+
+  @if (done()) {
+    <section class="success">
+      <h1>🎉 Toll geraten!</h1>
+      <p>Du hast alle Bilder erraten.</p>
+      <a routerLink="/" class="btn btn-pink">Zurück zu den Spielen</a>
+    </section>
+  } @else {
+    @if (current(); as q) {
+      <section class="stage">
+        <div class="crop" [style]="cropStyle()" [class.glow]="correct()"></div>
+
+        @switch (q.type) {
+          @case ('word') {
+            <p class="prompt">Was ist das?</p>
+            <div class="choices">
+              @for (choice of choices(); track choice) {
+                <button
+                  type="button"
+                  class="choice"
+                  [class.ok]="correct() && choice === currentDisplay()"
+                  [class.nope]="wrongChoice() === choice"
+                  (click)="choose(choice)"
+                >
+                  {{ choice }}
+                </button>
+              }
+            </div>
+          }
+          @case ('letter') {
+            <p class="prompt">Mit welchem Buchstaben beginnt es?</p>
+            <div class="choices letters">
+              @for (choice of choices(); track choice) {
+                <button
+                  type="button"
+                  class="choice letter"
+                  [class.ok]="correct() && choice === currentDisplay()[0]"
+                  [class.nope]="wrongChoice() === choice"
+                  (click)="choose(choice)"
+                >
+                  {{ choice }}
+                </button>
+              }
+            </div>
+          }
+          @case ('type') {
+            <p class="prompt">Wie heißt das? Tippe es ein:</p>
+            <div class="typing" [class.nope]="typedWrong()">
+              <input
+                type="text"
+                [value]="typed()"
+                (input)="onTyped($event)"
+                (keydown.enter)="checkTyped()"
+                [attr.autocapitalize]="caps() ? 'characters' : 'off'"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Wort eintippen"
+              />
+              <button type="button" class="btn btn-turquoise" (click)="checkTyped()">Prüfen</button>
+            </div>
+          }
+        }
+
+        <p class="progress">Aufgabe {{ index() + 1 }} von {{ questions().length }}</p>
+      </section>
+    }
+  }
+}

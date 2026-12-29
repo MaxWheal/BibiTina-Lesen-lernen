@@ -1,0 +1,96 @@
+:host {
+  display: block;
+  padding: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hint {
+  font-size: 1.3rem;
+  text-align: center;
+  margin-top: 3rem;
+  color: var(--ink-soft);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  &.done { outline: 4px solid var(--bibi-sun); }
+
+  h2 {
+    font-family: var(--font-fun);
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .thumb {
+    height: 160px;
+    border-radius: calc(var(--radius) - 6px);
+    background-size: cover;
+    background-position: center;
+    background-color: var(--bibi-turquoise-light);
+  }
+
+  .samples {
+    margin: 0;
+    color: var(--ink-soft);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .badge {
+    margin: 0;
+    font-weight: 700;
+    color: #b8860b;
+  }
+}
+
+.actions {
+  margin-top: auto;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+
+  .btn { flex: 1; text-align: center; }
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.settings-link {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 1.1rem;
+
+  &:hover { color: var(--ink); }
+}
+
+.badge.custom {
+  background: var(--bibi-sun);
+  color: #7a5200;
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  margin: 0;
+  align-self: flex-start;
+}

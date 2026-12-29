@@ -1,0 +1,7 @@
+{
+  "levels": [
+    "levels/reitturnier.json",
+    "levels/pferdeherde.json",
+    "levels/im-internet.json"
+  ]
+}
