@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DbService } from '../db.service';
 import { CropTaskMode, Settings } from '../models';
@@ -22,6 +22,17 @@ export class SettingsPage {
     { value: 'letter', label: 'Anfangsbuchstabe wählen' },
     { value: 'type', label: 'Wort eintippen (schwer)' },
   ];
+
+  readonly letterStats = computed(() => {
+    const boxes = Object.entries(this.db.letterBoxes());
+    const mastered = boxes.filter(([, b]) => b >= 4).map(([l]) => l).sort();
+    const learning = boxes.filter(([, b]) => b > 0 && b < 4).map(([l]) => l).sort();
+    return {
+      trained: boxes.length,
+      mastered,
+      learning,
+    };
+  });
 
   toggleCaps(): void {
     this.save({ ...this.settings(), capitalLetters: !this.settings().capitalLetters });

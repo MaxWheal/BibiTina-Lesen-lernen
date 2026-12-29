@@ -41,6 +41,34 @@
 </section>
 
 <section class="panel">
+  <h2>📘 Buchstaben-Statistik</h2>
+  @if (letterStats().trained === 0) {
+    <p class="muted">Noch kein Buchstaben-Training gemacht.</p>
+  } @else {
+    <p>
+      <strong>{{ letterStats().trained }}</strong> Buchstaben schon geübt –
+      <strong>{{ letterStats().mastered.length }}</strong> davon sicher gemeistert.
+    </p>
+    @if (letterStats().mastered.length) {
+      <p class="muted">
+        Sicher:
+        @for (l of letterStats().mastered; track l) {
+          <span class="stat-letter mastered">{{ l }}</span>
+        }
+      </p>
+    }
+    @if (letterStats().learning.length) {
+      <p class="muted">
+        In Übung:
+        @for (l of letterStats().learning; track l) {
+          <span class="stat-letter">{{ l }}</span>
+        }
+      </p>
+    }
+  }
+</section>
+
+<section class="panel">
   <h2>Bilder &amp; Wörter bearbeiten</h2>
   <p>Eigene Bilder und Wörter hinzufügen oder bestehende ändern.</p>
   <a routerLink="/editor" class="btn btn-turquoise">✏️ Zum Editor</a>
