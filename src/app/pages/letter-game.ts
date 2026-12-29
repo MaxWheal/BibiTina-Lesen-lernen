@@ -44,17 +44,12 @@ export class LetterGame implements OnInit {
   private readonly levelService = inject(LevelService);
   private readonly db = inject(DbService);
 
-  /** view: overview grid or a running training session */
-  readonly view = signal<'overview' | 'session'>('overview');
   readonly tasks = signal<Task[]>([]);
   readonly index = signal(0);
   readonly showCard = signal(false); // learning card before the first task of a letter
   readonly wrongChoice = signal<string | null>(null);
   readonly correct = signal(false);
   readonly error = signal<string | null>(null);
-
-  /** Overview: tap a letter to see its example word ("B wie Ball"). */
-  readonly tapped = signal<string | null>(null);
 
   /** Every word of every available level, with its picture crop. */
   private entries: WordChoice[] = [];
@@ -71,8 +66,10 @@ export class LetterGame implements OnInit {
     () => this.tasks().length > 0 && this.index() >= this.tasks().length,
   );
 
-  ngOnInit(): void {
-    void this.load();
+  async ngOnInit(): Promise<void> {
+    await this.load();
+    // Start a training session right away – no extra start screen.
+    if (!this.error()) this.startTraining();
   }
 
   private async load(): Promise<void> {
@@ -97,17 +94,13 @@ export class LetterGame implements OnInit {
     return this.boxes()[letter] ?? 0;
   }
 
-  /** Example word for the overview ("B wie Ball") – from the levels. */
+  /** Example word for the learning card ("B wie Ball") – from the levels. */
   exampleFor(letter: string): WordChoice | undefined {
     return this.entries.find((e) => e.word[0].toUpperCase() === letter);
   }
 
   exampleDisplay(choice: WordChoice | undefined): string {
     return choice ? displayWord(choice.word, this.caps()) : '';
-  }
-
-  tapLetter(letter: string): void {
-    this.tapped.set(letter);
   }
 
   /** CSS for a small picture crop of a word's box. */
@@ -145,7 +138,6 @@ export class LetterGame implements OnInit {
     );
     this.tasks.set(tasks);
     this.index.set(0);
-    this.view.set('session');
     this.prepareTask();
   }
 
@@ -231,11 +223,5 @@ export class LetterGame implements OnInit {
     if (!this.done()) {
       this.prepareTask();
     }
-  }
-
-  backToOverview(): void {
-    this.view.set('overview');
-    this.tasks.set([]);
-    this.index.set(0);
   }
 }

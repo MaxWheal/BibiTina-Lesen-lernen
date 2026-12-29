@@ -1,53 +1,15 @@
 @if (error()) {
   <p class="hint">{{ error() }}</p>
-} @else if (view() === 'overview') {
-  <a routerLink="/" class="back">← Andere Spiele</a>
-
-  <section class="intro">
-    <h1>🔤 Buchstaben-Training</h1>
-    <p>Tippe einen Buchstaben an, dann starte das Training!</p>
-    @if (tapped(); as letter) {
-      @if (exampleFor(letter); as ex) {
-        <p class="example">
-          <span class="thumb small" [style]="thumbStyle(ex)"></span>
-          <span class="first-letter">{{ letter }}</span> wie
-          <span class="first-letter">{{ exampleDisplay(ex).charAt(0) }}</span>{{ exampleDisplay(ex).slice(1) }}
-        </p>
-      }
-    }
-    <button type="button" class="btn btn-pink big" (click)="startTraining()">
-      🐴 Training starten
-    </button>
-  </section>
-
-  <section class="grid">
-    @for (letter of letters(); track letter) {
-      <button
-        type="button"
-        class="letter-tile"
-        [class.mastered]="stars(letter) >= maxBox"
-        (click)="tapLetter(letter)"
-      >
-        <span class="glyph">{{ letter }}</span>
-        <span class="stars">
-          @for (s of [0, 1, 2, 3]; track s) {
-            <span class="star" [class.on]="s < stars(letter)">★</span>
-          }
-        </span>
-      </button>
-    }
-  </section>
 } @else if (done()) {
+  <a routerLink="/" class="back">← Andere Spiele</a>
   <section class="success">
     <h1>🎉 Fantastisch!</h1>
     <p>Du hast das Buchstaben-Training geschafft.</p>
-    <button type="button" class="btn btn-pink" (click)="backToOverview()">
-      Zu den Buchstaben
-    </button>
+    <a routerLink="/" class="btn btn-pink">Zu den Spielen</a>
   </section>
 } @else {
   @if (current(); as t) {
-    <a routerLink="/buchstaben" class="back" (click)="backToOverview()">← Beenden</a>
+    <a routerLink="/" class="back">← Beenden</a>
     <section class="stage">
       @if (showCard()) {
         <p class="prompt">Neuer Buchstabe!</p>
